@@ -5,8 +5,8 @@
   # Build command
   command = "npm run build"
 
-  # Output directory
-  publish = "dist/public"
+  # Output directory (relative to repo root)
+  publish = "artifacts/linktalk/dist/public"
 
   # Environment variables for build
   [build.environment]
