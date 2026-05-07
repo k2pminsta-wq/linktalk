@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "nooWzrSpjj7RM-AUYVKsv"
+uri = "file://artifacts/linktalk/linktalk-netlify.tar.gz"
+type = "unspecified"
+title = "LinkTalk - جاهز للنشر على Netlify"
