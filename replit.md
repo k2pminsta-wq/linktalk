@@ -1,45 +1,62 @@
-# [Project name]
+# LinkTalk
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+منصة تواصل فوري احترافية بين الأصدقاء — شات، مكالمات صوتية وفيديو في الوقت الفعلي.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- `pnpm --filter @workspace/linktalk run dev` — تشغيل تطبيق LinkTalk (frontend فقط)
+- `pnpm --filter @workspace/api-server run dev` — تشغيل API Server إن احتجت (غير مطلوب للـ frontend)
 
 ## Stack
 
-- pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- Vanilla HTML + CSS + JavaScript (بدون React أو أي framework)
+- Vite — bundler وخادم تطوير
+- Supabase — Auth (Google OAuth) + Realtime + PostgreSQL
+- WebRTC — مكالمات صوتية وفيديو مباشرة
+- Supabase Realtime — إشارات WebRTC + رسائل فورية
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/linktalk/index.html` — الصفحة الرئيسية (كل هيكل HTML)
+- `artifacts/linktalk/src/style.css` — كل التنسيقات (Dark Theme)
+- `artifacts/linktalk/src/supabase.js` — إعداد Supabase ودوال مساعدة
+- `artifacts/linktalk/src/app.js` — منطق التطبيق (Auth, Chat, WebRTC)
+- `artifacts/linktalk/public/404.html` — صفحة 404
+- `artifacts/linktalk/netlify.toml` — إعدادات Netlify
+- `artifacts/linktalk/README.md` — دليل الإعداد والنشر الكامل
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- Frontend-only: لا backend خارجي، كل شيء عبر Supabase
+- Vanilla JS: لا React/Vue — كود نظيف قابل للصيانة والنشر المباشر
+- WebRTC P2P: الاتصال مباشر بين المستخدمين عبر STUN servers
+- Supabase Realtime كـ WebRTC Signaling Server
+- Vite للبناء — الناتج static files جاهز لـ Netlify
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- تسجيل دخول بـ Google عبر Supabase Auth
+- إنشاء غرف خاصة مع رموز دعوة قابلة للمشاركة
+- شات فوري real-time عبر Supabase Realtime
+- مكالمات صوتية وفيديو عبر WebRTC
+- حالة Online/Offline للمستخدمين
+- تصميم داكن احترافي (Discord/Telegram inspired)
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Vanilla HTML/CSS/JS فقط — بدون React أو Firebase
+- قابل للنشر مباشرة على Netlify
+- Supabase للـ Authentication وقاعدة البيانات
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- يجب تعيين VITE_SUPABASE_URL وVITE_SUPABASE_ANON_KEY في ملف .env قبل الاستخدام
+- راجع README.md لخطوات إعداد Supabase وتفعيل Google Login
+- لتشغيل المكالمات: يجب HTTPS في production (Netlify يوفر ذلك تلقائياً)
+- يجب تشغيل SQL في Supabase لإنشاء الجداول قبل استخدام التطبيق
 
 ## Pointers
 
-- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+- راجع README.md لدليل الإعداد والنشر الكامل
+- راجع src/supabase.js لتغيير إعدادات Supabase
+- راجع netlify.toml لإعدادات النشر
