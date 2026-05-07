@@ -22,3 +22,9 @@ timeoutMs = 20000
 [[ports]]
 localPort = 21524
 externalPort = 80
+
+[userenv]
+
+[userenv.shared]
+VITE_SUPABASE_URL = "https://xxyvmowusyusqedytpkw.supabase.co"
+VITE_SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh4eXZtb3d1c3l1c3FlZHl0cGt3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgxMzMzNTgsImV4cCI6MjA5MzcwOTM1OH0.5VhMzq_b9wLeM1Z60vkpsMXNYMxegHT3ZdGIdmTKQnY"
